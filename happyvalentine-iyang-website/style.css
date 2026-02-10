@@ -1,0 +1,244 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background-color: #fdecee;
+  background-image: url("hearts-bg.jpg");
+  background-repeat: repeat;
+  background-size: 280px;
+  background-attachment: fixed;
+  color: #333;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: videoFade 1.6s ease forwards,
+             cinematicZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes videoFade {
+  to { opacity: 1; }
+}
+
+@keyframes cinematicZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(253,236,238,0.6);
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 { font-size: 42px; }
+.hero p { font-size: 18px; }
+
+.btn {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: #f4b6c2;
+  color: #333;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+/* TEXT BOX */
+.text-box {
+  max-width: 850px;
+  margin: 120px auto;
+  padding: 60px;
+  background: #7a1f2b;
+  color: #fff;
+  border-radius: 28px;
+  line-height: 1.9;
+}
+
+/* PHOTO TEXT */
+.with-photo {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 50px;
+  align-items: center;
+  text-align: left;
+}
+
+.with-photo img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+/* TEXT 2 FOTO KANAN */
+.with-photo.reverse {
+  grid-template-columns: 1fr 320px;
+}
+
+.with-photo.reverse img {
+  order: 2;
+}
+
+/* GALLERY */
+.gallery {
+  max-width: 1200px;
+  margin: 140px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 24px;
+  opacity: 0;
+  transform: scale(0.96) translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+/* ✨ DREAMY HOVER */
+.gallery img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.05);
+}
+
+/* FINAL */
+.final {
+  text-align: center;
+  margin: 140px 0;
+}
+
+/* FADE SCROLL */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .with-photo {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* FIX: CENTER TEXT (LETTER & FINAL ONLY) */
+.center-text {
+  text-align: center;
+}
+
+.center-text p {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ✨ SPARKLE EFFECT (SUBTLE) */
+.sparkle-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.sparkle-btn::after {
+  content: "✦";
+  position: absolute;
+  top: -10px;
+  left: 20%;
+  font-size: 14px;
+  color: #ffffff;
+  opacity: 0;
+  animation: sparkle 2.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  60% {
+    transform: translateY(-14px) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-24px) scale(0.6);
+    opacity: 0;
+  }
+}
+/* =====================
+   HEART SPARKLE (FINAL)
+===================== */
+
+/* =====================
+   CIRCULAR HEART SPARKLE
+===================== */
+
+/* =====================
+   FLOATING HEART SPARKLE
+   (RAMAI + TERBANG KE ATAS)
+===================== */
+
+/* =====================
+   AUTO FLOATING HEARTS
+   FINAL VERSION
+===================== */
+
+.heart-particle {
+  position: fixed;
+  bottom: -12px;
+  font-size: 9px;
+  color: rgba(122, 31, 43, 0.75); /* maroon */
+  pointer-events: none;
+  opacity: 0;
+  animation: floatHeartUp 3.2s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-140px) scale(1);
+    opacity: 0;
+  }
+}
